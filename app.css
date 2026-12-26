@@ -1,0 +1,25 @@
+body{margin:0;overflow:hidden;font-family:'Arial Narrow',Arial,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;background:linear-gradient(90deg,#0b2a33ee 30%,#0b2a3300)}
+h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:.95;margin:0 0 1.5rem}
+button{font:inherit;font-size:1.3rem;padding:.6rem 2rem;margin:.3rem 0;background:#ffcf33;border:0;color:#111;cursor:pointer}
+p{max-width:36ch}
+.hud div{position:fixed;text-shadow:0 2px 6px #000;pointer-events:none}
+.plate{left:1rem;top:1rem;background:#111;border:2px solid #fff;padding:.3rem .9rem}
+.prompt{left:50%;bottom:18%;transform:translateX(-50%);font-size:1.3rem}
+.speed{right:1.5rem;bottom:1rem;font-size:3.5rem}
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.touch,.rotate{display:none}
+@media (pointer:coarse){
+.touch{display:block}
+.touch button,.stick{position:fixed;touch-action:none}
+.stick{left:calc(24px + env(safe-area-inset-left));bottom:20px;width:130px;height:130px;border-radius:50%;background:#fff3;border:2px solid #fff8}
+.stick i{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:#fff;pointer-events:none}
+.pad{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:16px;display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;gap:10px;max-width:250px}
+.touch .pad button{position:static;margin:0;width:76px;height:76px;padding:4px;border-radius:50%;font-size:1rem;background:#ffcf33dd}
+.touch .pause{right:16px;top:12px;font-size:1rem;padding:.4rem 1rem}
+.hud .speed{right:auto;left:50%;transform:translateX(-50%);bottom:8px;font-size:2rem}
+.hud .prompt{display:none}
+}
+@media (max-height:500px){h1{font-size:2.2rem;margin:0 0 .5rem}p{display:none}}
+@media (pointer:coarse) and (orientation:portrait){.rotate{display:flex;position:fixed;inset:0;z-index:9;background:#0b2a33;align-items:center;justify-content:center;font-size:1.5rem}}
